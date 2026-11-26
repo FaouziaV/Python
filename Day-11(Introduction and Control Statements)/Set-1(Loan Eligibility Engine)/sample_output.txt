@@ -1,0 +1,13 @@
+NAME       DECISION        CREDIT BAND  RATE    
+--------------------------------------------------
+Aarav      Approved                       Excellent    8.50%
+Diya       Rejected: EMI is too high      Good         9.50%
+Kabir      Rejected: age must be 21-60    Good         9.50%
+Meera      Approved                       Fair         11.00%
+Ishaan     Invalid income                
+Anaya      Approved                       Low          13.50%
+Vihaan     Rejected: invalid employment type Good         9.50%
+Sara       Rejected: age must be 21-60    Excellent    8.50%
+Daily approval limit of 3 reached.
+Total approvals: 3
+

@@ -1,0 +1,33 @@
+
+         ELECTRICITY BILL          
+Units                   250.00
+Category              domestic
+Energy charge       Rs.  600.00
+Fixed charge        Rs.   50.00
+Total amount        Rs.  682.50
+
+MONTH            UNITS    ENERGY BILL
+1                95.00         142.50
+2               120.00         200.00
+3               180.00         350.00
+4               205.00         420.00
+5               250.00         600.00
+6               310.00         840.00
+7               400.00        1200.00
+8               401.00        1206.00
+9               350.00        1000.00
+10              275.00         700.00
+11              150.00         275.00
+12              100.00         150.00
+
+BOUNDARY TESTS
+100 units = Rs. 150.00
+101 units = Rs. 152.50
+200 units = Rs. 400.00
+201 units = Rs. 404.00
+400 units = Rs. 1200.00
+401 units = Rs. 1206.00
+
+Enter electricity readings. Type q to stop.
+Enter units: 346
+Energy charge = Rs. 984.00
