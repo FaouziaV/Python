@@ -1,0 +1,23 @@
+DATA QUALITY REJECTED: line 14: missing price
+DATA QUALITY REJECTED: line 37: missing price
+
+SALES ANALYTICS – PYTHON
+Valid rows: 48 | rejected rows: 2
+
+Revenue per category: {'Clothing': 97389.0, 'Electronics': 60751.0, 'Grocery': 82184.0, 'Home': 106366.0}
+Top 5 customers: [('Customer09', 36724.0), ('Customer11', 31269.0), ('Customer01', 31139.0), ('Customer05', 30107.0), ('Customer08', 30105.0)]
+High-value orders (>= Rs. 5,000): 25
+Low-value orders (< Rs. 5,000): 23
+Month-wise sales: {'2026-10': 101415.0, '2026-11': 155640.0, '2026-12': 89635.0}
+Repeat customers (sale-row count): {'Customer01': 4, 'Customer02': 4, 'Customer03': 4, 'Customer04': 4, 'Customer05': 4, 'Customer06': 4, 'Customer07': 4, 'Customer08': 4, 'Customer09': 4, 'Customer10': 3, 'Customer11': 3, 'Customer12': 3, 'Customer13': 3}
+Average basket/order value: Rs. 14,445.42
+Average order value by region: {'North': 7121.0, 'South': 6764.56, 'West': 7782.56}
+Region -> city -> distinct order count: {'North': {'Delhi': 8, 'Jaipur': 8}, 'South': {'Chennai': 8, 'Coimbatore': 8}, 'West': {'Mumbai': 8, 'Pune': 8}}
+
+PYTHON VERSUS SQL RECONCILIATION (category revenue)
+Category           Python (Rs.)       SQL (Rs.)      Difference
+Clothing              97,389.00       97,389.00            0.00
+Electronics           60,751.00       60,751.00            0.00
+Grocery               82,184.00       82,184.00            0.00
+Home                 106,366.00      106,366.00            0.00
+Reconciliation: MATCH

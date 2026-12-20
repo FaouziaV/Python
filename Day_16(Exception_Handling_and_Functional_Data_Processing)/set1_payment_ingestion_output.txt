@@ -1,0 +1,20 @@
+PAYMENT FILE INGESTION
+Input rows: 200 | successful: 165 | failed: 35
+
+Failure summary by exception type:
+   InvalidAmountError     19
+   ReconciliationError    16
+
+Total successful amount per payment mode:
+   CARD         Rs. 239,194.81
+   CASH         Rs. 231,917.80
+   NETBANKING   Rs. 234,969.83
+   UPI          Rs. 246,112.29
+
+Exception hierarchy: PaymentError -> ValidationError / ReconciliationError
+InvalidAmountError is a specialised ValidationError.
+   Custom InvalidAmountError: row 999: amount 'ten rupees' is not numeric
+   Original cause: InvalidOperation
+
+Context manager: payment_audit.log is closed automatically, even on errors.
+Generated: payment_errors.csv and payment_audit.log

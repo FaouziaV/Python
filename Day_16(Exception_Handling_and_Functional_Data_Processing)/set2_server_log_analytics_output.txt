@@ -1,0 +1,48 @@
+SERVER LOG ANALYTICS
+Parsed records: 60 | malformed lines: 2
+
+Malformed lines (pipeline continued):
+   line 10: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+   line 28: KeyError: 'response_ms'
+
+1) Error counts per service and hour (itertools.groupby):
+   auth | 2026-12-01T08: 1
+   auth | 2026-12-01T09: 1
+   auth | 2026-12-01T10: 0
+   auth | 2026-12-01T11: 1
+   auth | 2026-12-01T12: 0
+   catalog | 2026-12-01T08: 1
+   catalog | 2026-12-01T09: 0
+   catalog | 2026-12-01T10: 1
+   catalog | 2026-12-01T11: 0
+   catalog | 2026-12-01T12: 1
+   payment | 2026-12-01T08: 0
+   payment | 2026-12-01T09: 1
+   payment | 2026-12-01T10: 1
+   payment | 2026-12-01T11: 0
+   payment | 2026-12-01T12: 1
+
+2) First 10 ERROR records (chain + islice pipeline):
+   line 1 auth 2026-12-01T08:00:00 685.46ms
+   line 23 auth 2026-12-01T09:45:00 1590.69ms
+   line 45 auth 2026-12-01T11:30:00 1352.38ms
+   line 8 catalog 2026-12-01T08:35:00 333.83ms
+   line 31 catalog 2026-12-01T10:20:00 96.82ms
+   line 52 catalog 2026-12-01T12:05:00 994.38ms
+   line 16 payment 2026-12-01T09:10:00 675.49ms
+   line 38 payment 2026-12-01T10:55:00 293.22ms
+   line 59 payment 2026-12-01T12:40:00 671.36ms
+
+3) Average response time per service (defaultdict + comprehension):
+   auth: 809.90 ms
+   catalog: 819.23 ms
+   payment: 781.17 ms
+
+4) Maximum response time:
+   reduce(): 1590.69 ms | built-in max(): 1590.69 ms
+
+5) Comprehension versus explicit loop on 100,000 lines:
+   Comprehension: 0.9599s, peak traced memory 2.97 MiB
+   Explicit loop: 0.8796s, peak traced memory 2.97 MiB
+   Both build a list, so their peak memory is similar; timing varies by machine.
+   A generator expression would use less memory when values can be consumed lazily.
