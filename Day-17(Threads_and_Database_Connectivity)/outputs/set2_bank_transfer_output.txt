@@ -1,0 +1,22 @@
+BANK TRANSFER CONCURRENCY DEMO
+Unsafe balance after 100 x Rs.1 debit (expected 900): 951
+Locked balance: {1: Decimal('900'), 2: Decimal('100')} | total: 1000.00
+
+Successful transfer balances: {101: Decimal('875.00'), 202: Decimal('375.00')}
+Failed transfer rolled back: Insufficient funds
+Balances unchanged after failure: True
+
+Executor timing (seconds; machine-dependent):
+Workload          Executor                  Time
+I/O-bound         ThreadPoolExecutor      0.0463
+CPU-bound         ThreadPoolExecutor      0.1488
+CPU-bound         ProcessPoolExecutor     0.1934
+Threads help I/O-bound tasks because they overlap waiting. In standard CPython,
+the GIL limits simultaneous execution of Python bytecode for CPU-bound work;
+processes can use multiple CPU cores, at the cost of process startup/IPC.
+
+Queue pattern: producer threads enqueue (source, destination, amount);
+worker threads dequeue requests and perform DB operations with owned connections.
+
+Real SQL Server transaction, stored procedure and Queue worker are in this module.
+Configure SQLSERVER_CONNECTION_STRING and run the SQL scripts before DB mode.

@@ -1,0 +1,9 @@
+OFFLINE ORDER DAO DEMO
+Created: Order(order_id=1, customer_name='Asha', product_id=1, quantity=2, status='PLACED', total_amount=Decimal('200'))
+Rollback/business rejection: Insufficient stock
+Remaining stock: 2
+SQL injection safety: use ? placeholders and pass values separately.
+View fetch methods: fetchone() = one row; fetchmany(5) = batch; fetchall() = all rows (highest memory use).
+
+To use SQL Server, run sql/01_sqlserver_setup.sql,
+set SQLSERVER_CONNECTION_STRING, then set RUN_SQLSERVER_DEMO=1.

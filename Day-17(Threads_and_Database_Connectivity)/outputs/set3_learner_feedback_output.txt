@@ -1,0 +1,11 @@
+LEARNER FEEDBACK & ACTIVITY DEMO
+Feedback inserted for 50 learners.
+Learner 7 feedback: [{'learner_id': 7, 'course_id': 'PY101', 'rating': 5, 'comment': 'Useful course'}]
+Index design: demo indexes (MongoDB indexes are defined in FeedbackRepository)
+50 learner reads – sequential: 0.51425s, ThreadPoolExecutor: 0.05666s
+Timings depend on machine and database latency; concurrency benefits I/O waits.
+SQL Server stores learner identity/course/progress; MongoDB stores flexible
+feedback/activity documents. The service combines both without duplicating truth.
+
+For live MongoDB, set MONGODB_URI (never print it) and install requirements.
+For live SQL Server, set SQLSERVER_CONNECTION_STRING and apply SQL scripts.
